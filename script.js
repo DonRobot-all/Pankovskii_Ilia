@@ -92,6 +92,9 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeLightbox();
 });
 
+const isDe = document.documentElement.lang === 'de';
+const ALT_DE = { 'Фотография с конкурса':'Foto vom Wettbewerb', 'Сертификат':'Zertifikat', 'Благодарность':'Dankschreiben', 'Благодарность 2':'Dankschreiben 2', 'Благодарность 3':'Dankschreiben 3', 'Немецкий':'Deutschkurs', 'Яндекс':'Yandex' };
+
 const GALLERY_CONFIG = {
   expGallery: {
     items: [
@@ -133,9 +136,10 @@ function renderGallery(containerId, config){
     el.className = 'gallery-item';
     const img = document.createElement('img');
     img.src = item.src;
-    img.alt = item.alt || '';
+    const alt = (isDe && ALT_DE[item.alt]) || item.alt || '';
+    img.alt = alt;
     img.loading = 'lazy';
-    img.addEventListener('click', () => openLightbox(item.src, item.alt));
+    img.addEventListener('click', () => openLightbox(item.src, alt));
     el.appendChild(img);
     container.appendChild(el);
   });

@@ -406,3 +406,10 @@ main{ margin-left: var(--nav-w); }
 @media print{
   .lightbox{ display:none !important; }
 }
+
+/* ── Переключатель языка ── */
+.lang-switch{ position:absolute; top:24px; right:72px; display:flex; gap:6px; font-family: var(--font-mono); font-size:.8rem; }
+.lang-switch a{ text-decoration:none; padding:6px 10px; border:1px solid var(--gray-300); border-radius: var(--radius); }
+.lang-switch a.current{ background: var(--purple); border-color: var(--purple); color: var(--white); }
+@media (max-width: 900px){ .lang-switch{ right:auto; left:24px; top:16px; } }
+@media print{ .lang-switch{ display:none !important; } }
